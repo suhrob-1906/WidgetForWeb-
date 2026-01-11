@@ -1,0 +1,20 @@
+services:
+  - type: web
+    name: secret-chat-widget
+    env: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 3000
+      - key: MONGODB_URI
+        fromValue: "" # User should provide this (e.g., Mongo Atlas)
+      - key: REDIS_URL
+        fromValue: "" # User should provide this (e.g., Render Redis or Upstash)
+      - key: JWT_SECRET
+        generateValue: true
+      - key: CORS_ORIGINS
+        value: "*"
